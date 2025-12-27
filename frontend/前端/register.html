@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 智能学习系统</title>
+    <!-- 引入Tailwind CSS框架 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入字体图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <style>
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .hover-lift {
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            .hover-lift:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+            .gradient-bg {
+                background: linear-gradient(135deg, #165DFF 0%, #722ED1 100%);
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+        }
+    </style>
+    <!-- Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // 自定义颜色配置
+                    colors: {
+                        primary: '#165DFF',       // 主色调：蓝色，用于主要按钮、重点内容
+                        secondary: '#36CFC9',     // 辅助色：青色，用于次要强调
+                        accent: '#722ED1',        // 强调色：紫色，用于特殊标记
+                        warning: '#FF7D00',       // 警告色：橙色，用于提示和警告
+                        danger: '#F53F3F',        // 危险色：红色，用于错误和删除操作
+                        success: '#00B42A',       // 成功色：绿色，用于成功状态
+                        neutral: {                // 中性色系列：用于文本、背景等
+                            100: '#F2F3F5',       // 最浅：用于背景
+                            200: '#E5E6EB',       // 浅灰：用于分隔线
+                            300: '#C9CDD4',       // 中浅灰：用于边框
+                            400: '#86909C',       // 中灰：用于次要文本
+                            500: '#4E5969',       // 深灰：用于一般文本
+                            600: '#272E3B',       // 更深灰：用于标题
+                            700: '#1D2129',       // 最深：用于重要标题
+                        }
+                    },
+                    // 自定义字体配置
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],  // 设置默认字体为Inter
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-neutral-100 text-neutral-700 min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo和名称 -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 gradient-bg text-white p-2 rounded-lg mr-3">
+                        <i class="fa fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-neutral-700">智能学习辅助系统</h1>
+                    </div>
+                </div>
+                
+                <!-- 导航链接 - 桌面版 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="photo-search.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-camera mr-2"></i>拍照搜题
+                    </a>
+                    <a href="homework-check.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-line-chart mr-2"></i>作业批改
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-archive mr-2"></i>错题本
+                    </a>
+                    <a href="个人主页.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-user mr-2"></i>个人主页
+                    </a>
+                </nav>
+
+                <!-- 登录/注册按钮 -->
+                <div class="flex items-center space-x-4">
+                    <a href="登录.html" class="text-neutral-500 hover:text-primary transition-colors hidden md:block">
+                        登录
+                    </a>
+                    <a href="register.html" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
+                        注册
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow flex items-center justify-center py-12">
+        <div class="w-full max-w-md mx-4">
+            <!-- 注册卡片 -->
+            <div class="bg-white rounded-xl p-8 card-shadow">
+                <!-- 注册标题 -->
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-neutral-700 mb-2">注  册</h2>
+                    <p class="text-neutral-500">创建您的智能学习辅助系统账户</p>
+                </div>
+
+                <!-- 注册表单 -->
+                <form id="registerForm" class="space-y-6">
+                    <!-- 用户名输入 -->
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-neutral-700 mb-2">用户名</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-user text-neutral-400"></i>
+                            </div>
+                            <input type="text" id="username" name="username" 
+                                   class="block w-full pl-10 pr-3 py-3 border border-neutral-300 rounded-lg focus:ring-primary focus:border-primary transition-colors"
+                                   placeholder="请输入用户名" required>
+                        </div>
+                    </div>
+
+                    <!-- 邮箱输入 -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-neutral-700 mb-2">邮箱</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-envelope text-neutral-400"></i>
+                            </div>
+                            <input type="email" id="email" name="email" 
+                                   class="block w-full pl-10 pr-3 py-3 border border-neutral-300 rounded-lg focus:ring-primary focus:border-primary transition-colors"
+                                   placeholder="请输入邮箱地址" required>
+                        </div>
+                    </div>
+
+                    <!-- 密码输入 -->
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-neutral-700 mb-2">密码</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-lock text-neutral-400"></i>
+                            </div>
+                            <input type="password" id="password" name="password" 
+                                   class="block w-full pl-10 pr-10 py-3 border border-neutral-300 rounded-lg focus:ring-primary focus:border-primary transition-colors"
+                                   placeholder="请输入密码" required>
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <i class="fa fa-eye text-neutral-400 hover:text-neutral-600"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 确认密码输入 -->
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-medium text-neutral-700 mb-2">确认密码</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa fa-lock text-neutral-400"></i>
+                            </div>
+                            <input type="password" id="confirmPassword" name="confirmPassword" 
+                                   class="block w-full pl-10 pr-10 py-3 border border-neutral-300 rounded-lg focus:ring-primary focus:border-primary transition-colors"
+                                   placeholder="请再次输入密码" required>
+                            <button type="button" id="toggleConfirmPassword" class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <i class="fa fa-eye text-neutral-400 hover:text-neutral-600"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 服务条款 -->
+                    <div class="flex items-center">
+                        <input id="agree-terms" name="agree-terms" type="checkbox" 
+                               class="h-4 w-4 text-primary focus:ring-primary border-neutral-300 rounded" required>
+                        <label for="agree-terms" class="ml-2 block text-sm text-neutral-700">
+                            我同意 <a href="#" class="text-primary hover:text-primary/80">服务条款</a> 和 <a href="#" class="text-primary hover:text-primary/80">隐私政策</a>
+                        </label>
+                    </div>
+
+                    <!-- 注册按钮 -->
+                    <div>
+                        <button type="submit" 
+                                class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors">
+                            注册
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 登录链接 -->
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-neutral-600">
+                        已有账户?
+                        <a href="登录.html" class="text-primary hover:text-primary/80 font-medium transition-colors">
+                            立即登录
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-neutral-200 py-6">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-neutral-500 text-sm">&copy; 2025 智能学习辅助系统. 保留所有权利.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-question-circle"></i> 帮助中心
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-file-text-o"></i> 使用条款
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-shield"></i> 隐私政策
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 注册成功弹窗 -->
+    <div id="registerSuccessModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 transform transition-all">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-check text-2xl text-green-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-neutral-800 mb-2">注册成功</h3>
+                <p class="text-neutral-600 mb-6">您的账户已创建成功，正在为您跳转到登录页面...</p>
+                <div class="flex justify-center">
+                    <button id="gotoLoginBtn" class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-lg transition-colors">
+                        立即登录
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册脚本 -->
+    <script>
+        // 页面加载时检查登录状态
+        window.onload = function() {
+            checkLoginStatus();
+            initializePasswordToggles();
+            initializeFormHandler();
+        };
+
+        // 检查登录状态
+        async function checkLoginStatus() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            if (sessionToken) {
+                try {
+                    const response = await fetch('http://localhost:5003/api/auth/validate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ session_token: sessionToken })
+                    });
+                    
+                    const result = await response.json();
+                    if (result.status === 'success') {
+                        // 已登录，跳转到首页
+                        window.location.href = 'index.html';
+                    }
+                } catch (error) {
+                    console.log('验证会话失败:', error);
+                    // 清除无效的会话令牌
+                    localStorage.removeItem('sessionToken');
+                    localStorage.removeItem('username');
+                }
+            }
+        }
+
+        // 初始化密码显示/隐藏切换
+        function initializePasswordToggles() {
+            // 密码输入框切换
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = togglePassword.querySelector('i');
+            
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // 切换图标
+                if (type === 'text') {
+                    passwordIcon.classList.remove('fa-eye');
+                    passwordIcon.classList.add('fa-eye-slash');
+                } else {
+                    passwordIcon.classList.remove('fa-eye-slash');
+                    passwordIcon.classList.add('fa-eye');
+                }
+            });
+
+            // 确认密码输入框切换
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const confirmPasswordIcon = toggleConfirmPassword.querySelector('i');
+            
+            toggleConfirmPassword.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                
+                // 切换图标
+                if (type === 'text') {
+                    confirmPasswordIcon.classList.remove('fa-eye');
+                    confirmPasswordIcon.classList.add('fa-eye-slash');
+                } else {
+                    confirmPasswordIcon.classList.remove('fa-eye-slash');
+                    confirmPasswordIcon.classList.add('fa-eye');
+                }
+            });
+        }
+
+        // 初始化表单处理
+        function initializeFormHandler() {
+            const registerForm = document.getElementById('registerForm');
+            const registerSuccessModal = document.getElementById('registerSuccessModal');
+            const gotoLoginBtn = document.getElementById('gotoLoginBtn');
+            
+            // 表单提交处理
+            registerForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await register();
+            });
+            
+            // 立即跳转按钮
+            gotoLoginBtn.addEventListener('click', function() {
+                window.location.href = '登录.html';
+            });
+        }
+
+        // 注册函数
+        async function register() {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // 前端验证
+            if (!username || !email || !password || !confirmPassword) {
+                showMessage('请填写所有必填字段', 'error');
+                return;
+            }
+            
+            if (username.length < 3) {
+                showMessage('用户名长度至少为3个字符', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('密码长度至少为6个字符', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage('两次输入的密码不一致', 'error');
+                return;
+            }
+            
+            // 简单邮箱验证
+            if (!email.includes('@') || !email.includes('.')) {
+                showMessage('请输入有效的邮箱地址', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5003/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // 显示成功弹窗
+                    const registerSuccessModal = document.getElementById('registerSuccessModal');
+                    registerSuccessModal.classList.remove('hidden');
+                    
+                    // 3秒后自动跳转到登录页面
+                    setTimeout(function() {
+                        window.location.href = '登录.html';
+                    }, 3000);
+                } else {
+                    showMessage(result.message || '注册失败', 'error');
+                }
+            } catch (error) {
+                console.error('注册请求失败:', error);
+                showMessage('网络错误，请检查服务是否正常运行', 'error');
+            }
+        }
+
+        // 显示消息函数
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 12px 24px;
+                border-radius: 6px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                transition: opacity 0.3s;
+                background-color: ${type === 'success' ? '#00B42A' : '#F53F3F'};
+            `;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(messageDiv);
+                }, 300);
+            }, 3000);
+        }
+
+        // 回车键注册
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement && activeElement.tagName === 'INPUT') {
+                    register();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

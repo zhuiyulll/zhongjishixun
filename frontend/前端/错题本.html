@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错题本 - 智能学习系统</title>
+    <!-- 引入Tailwind CSS框架 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入字体图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Markdown解析库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .hover-lift {
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            .hover-lift:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+            .gradient-bg {
+                background: linear-gradient(135deg, #165DFF 0%, #722ED1 100%);
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+        }
+    </style>
+    <script>
+        // Tailwind配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        accent: '#722ED1',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        success: '#00B42A',
+                        neutral: {
+                            100: '#F2F3F5',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                            700: '#1D2129',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-neutral-100 text-neutral-700 min-h-screen flex flex-col">
+    <header class="bg-white shadow sticky top-0 z-50 transition-all duration-300" id="main-header">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo和名称 -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 gradient-bg text-white p-2 rounded-lg mr-3">
+                        <i class="fa fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-neutral-700">智能学习辅助系统</h1>
+                    </div>
+                </div>
+
+                <!-- 导航链接 - 桌面版 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="photo-search.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-camera mr-2"></i>拍照搜题
+                    </a>
+                    <a href="homework-check.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-line-chart mr-2"></i>作业批改
+                    </a>
+                    <a href="错题本.html" class="text-primary hover:text-primary/90 transition-colors flex items-center">
+                        <i class="fa fa-archive mr-2"></i>错题本
+                    </a>
+                    <a href="个人主页.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-user mr-2"></i>个人主页
+                    </a>
+                </nav>
+
+                <!-- 用户菜单区域 -->
+                <div class="flex items-center">
+                    <!-- 通知按钮 -->
+                    <button class="p-2 rounded-full text-neutral-500 hover:bg-neutral-100 mr-3 transition-colors">
+                        <i class="fa fa-bell-o"></i>
+                    </button>
+                    
+                    <!-- 用户头像和下拉菜单 - 优化样式 -->
+                    <div class="relative ml-3">
+                        <div class="flex items-center cursor-pointer" id="user-menu-button">
+                            <img class="h-8 w-8 rounded-full object-cover border-2 border-gray-200" src="https://picsum.photos/id/64/200/200" alt="用户头像">
+                            <span id="username" class="ml-2 text-sm font-medium hidden md:block text-neutral-700">张明</span>
+                            <i class="fa fa-chevron-down ml-1 text-neutral-400 hidden md:block"></i>
+                        </div>
+                        <!-- 用户下拉菜单 -->
+                        <div class="hidden origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 py-1 z-50" id="user-menu">
+                            <a href="#" class="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100">个人资料</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-100">设置</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-danger hover:bg-neutral-100" onclick="logout()">退出登录</a>
+                        </div>
+                    </div>        
+                </div>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobileMenuBtn" class="md:hidden text-neutral-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-2">
+                <a href="photo-search.html" class="block py-3 text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-camera mr-2"></i>拍照搜题
+                </a>
+                <a href="homework-check.html" class="block py-3 text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-line-chart mr-2"></i>作业批改
+                </a>
+                <a href="错题本.html" class="block py-3 text-primary hover:text-primary/90 transition-colors flex items-center">
+                    <i class="fa fa-archive mr-2"></i>错题本
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 - 扩大错题展示区域 -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- 页面标题和操作按钮 -->
+        <section class="mb-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700">错题本</h2>
+                    <p class="text-neutral-500 mt-1">记录和整理你的错题，巩固薄弱知识点</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex gap-3">
+                    <button id="add-mistake-btn" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-medium transition-colors shadow-sm flex items-center">
+                        <i class="fa fa-plus mr-2"></i>添加错题
+                    </button>
+                    <button id="batch-delete-btn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        <i class="fa fa-trash mr-2"></i>批量删除
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 筛选和搜索区域 - 简化版 -->
+        <section class="mb-6">
+            <div class="bg-white rounded-xl p-4 card-shadow">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div class="flex flex-wrap gap-3">
+                        <div class="relative">
+                            <select id="subject-filter" class="appearance-none bg-neutral-100 border-0 rounded-lg py-2 pl-4 pr-10 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                                <option value="">全部科目</option>
+                                <option value="数学">数学</option>
+                                <option value="物理">物理</option>
+                                <option value="化学">化学</option>
+                                <option value="英语">英语</option>
+                                <option value="语文">语文</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral-500">
+                                <i class="fa fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <select class="appearance-none bg-neutral-100 border-0 rounded-lg py-2 pl-4 pr-10 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                                <option>全部状态</option>
+                                <option>已掌握</option>
+                                <option>已归档</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-neutral-500">
+                                <i class="fa fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative w-full md:w-auto">
+                        <input id="search-input" type="text" placeholder="搜索错题..." class="w-full bg-neutral-100 border-0 rounded-lg py-2 pl-10 pr-4 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 text-neutral-500">
+                            <i class="fa fa-search"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 错题列表 - 扩大展示区域 -->
+        <section class="mb-8">
+            <div class="bg-white rounded-xl card-shadow overflow-hidden" style="min-height: 600px;">
+                <div class="p-6 border-b border-neutral-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-bold text-neutral-700">错题列表</h3>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm text-neutral-500">显示 <span id="current-count">0</span> 条，共 <span id="total-count">0</span> 条记录</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="mistake-list" class="divide-y divide-neutral-200" style="min-height: 500px;">
+                    <!-- 加载状态 -->
+                    <div id="loading-state" class="p-8 text-center text-neutral-500">
+                        <div class="inline-flex items-center justify-center w-12 h-12 mb-4">
+                            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                        </div>
+                        <p class="text-lg">正在加载错题数据...</p>
+                        <p class="text-sm mt-2">请稍候</p>
+                    </div>
+                    <!-- 错题项将通过JavaScript动态加载 -->
+                </div>
+                <!-- 分页容器 -->
+                <div id="pagination" class="p-4 border-t border-neutral-200 bg-neutral-50">
+                    <!-- 分页按钮将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 用户菜单交互
+        document.getElementById('user-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('user-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // 移动端菜单交互
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // 点击页面其他地方关闭下拉菜单
+        document.addEventListener('click', function(event) {
+            const userMenuButton = document.getElementById('user-menu-button');
+            const userMenu = document.getElementById('user-menu');
+            
+            if (!userMenuButton.contains(event.target)) {
+                userMenu.classList.add('hidden');
+            }
+        });
+
+        // 错题数据将从API加载
+        let mistakes = [];
+        let currentPage = 1;
+        let pageSize = 10;
+        let totalCount = 0;
+
+        // 渲染错题列表
+        function renderMistakeList(notes = [], totalCount = 0) {
+            const mistakeList = document.getElementById('mistake-list');
+            const currentCount = document.getElementById('current-count');
+            const totalCountElement = document.getElementById('total-count');
+            
+            // 隐藏加载状态
+            const loadingState = document.getElementById('loading-state');
+            if (loadingState) {
+                loadingState.style.display = 'none';
+            }
+            
+            if (notes.length === 0) {
+                mistakeList.innerHTML = `
+                    <div class="p-8 text-center text-neutral-500">
+                        <i class="fa fa-inbox text-4xl mb-4 text-neutral-300"></i>
+                        <p class="text-lg">暂无错题记录</p>
+                        <p class="text-sm mt-2">点击"添加错题"按钮开始记录你的错题</p>
+                    </div>
+                `;
+                currentCount.textContent = '0';
+                totalCountElement.textContent = totalCount.toString();
+                return;
+            }
+
+            currentCount.textContent = notes.length;
+            totalCountElement.textContent = totalCount.toString();
+
+            mistakeList.innerHTML = notes.map(note => `
+                <div class="p-6 hover:bg-neutral-50 transition-colors">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                                    ${note.subject || '未分类'}
+                                </span>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                    note.status === '已掌握' ? 'bg-success/10 text-success' : 
+                                    note.status === '学习中' ? 'bg-warning/10 text-warning' :
+                                    'bg-neutral/10 text-neutral-500'
+                                }">
+                                    ${note.status || '未开始'}
+                                </span>
+                                <span class="text-xs text-neutral-500">
+                                    <i class="fa fa-clock-o mr-1"></i>${note.created_at ? new Date(note.created_at).toLocaleDateString() : '未知时间'}
+                                </span>
+                            </div>
+                            <h4 class="text-lg font-medium text-neutral-800 mb-2">${note.title || '无标题'}</h4>
+                            <div class="bg-neutral-50 rounded-lg p-3 mb-3">
+                                <p class="text-sm text-neutral-700 mb-2">
+                                    <i class="fa fa-question-circle text-primary mr-2"></i>
+                                    <strong>题目：</strong>${(note.question_content || note.title || '无题目内容')}
+                                </p>
+                                ${note.mistake_reason ? `
+                                <p class="text-sm text-red-600 mb-2">
+                                    <i class="fa fa-times-circle mr-2"></i>
+                                    <strong>错误原因：</strong>${note.mistake_reason}
+                                </p>
+                                ` : ''}
+                                ${note.correct_solution ? `
+                                <p class="text-sm text-green-600 mb-2">
+                                    <i class="fa fa-check-circle mr-2"></i>
+                                    <strong>正确解答：</strong>${note.correct_solution}
+                                </p>
+                                ` : ''}
+                                ${(note.tags && note.tags.length > 0) ? `
+                                <p class="text-sm text-blue-600">
+                                    <i class="fa fa-sticky-note mr-2"></i>
+                                    <strong>标签：</strong>${Array.isArray(note.tags) ? note.tags.join(', ') : note.tags}
+                                </p>
+                                ` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 ml-4">
+                            <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" onclick="viewMistakeDetail(${note.id})" title="查看详情">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                            <button class="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors" onclick="markAsMastered(${note.id})" title="标记已掌握">
+                                <i class="fa fa-check"></i>
+                            </button>
+                            <button class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors" onclick="deleteMistake(${note.id})" title="删除">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 查看错题详情
+        function viewMistakeDetail(mistakeId) {
+            // 将错题ID存储到sessionStorage，供详情页面使用
+            sessionStorage.setItem('currentMistakeId', mistakeId);
+            // 跳转到错题详情页面
+            window.location.href = '错题详情.html';
+        }
+
+        // 标记为已掌握
+        function markAsMastered(mistakeId) {
+            const sessionToken = localStorage.getItem('sessionToken');
+            if (!sessionToken) {
+                alert('请先登录');
+                window.location.href = '登录.html';
+                return;
+            }
+
+            if (!confirm('确定要将此错题标记为已掌握吗？')) {
+                return;
+            }
+
+            fetch(`http://localhost:5010/api/mistake-notes/${mistakeId}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${sessionToken}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    status: '已掌握'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('已标记为掌握');
+                    loadMistakeNotes(currentPage);
+                    loadMistakeStats();
+                } else {
+                    alert('标记失败：' + (data.message || '未知错误'));
+                }
+            })
+            .catch(error => {
+                console.error('标记掌握失败:', error);
+                alert('标记掌握失败，请稍后重试');
+            });
+        }
+
+        // 删除错题
+        function deleteMistake(mistakeId) {
+            const sessionToken = localStorage.getItem('sessionToken');
+            if (!sessionToken) {
+                alert('请先登录');
+                window.location.href = '登录.html';
+                return;
+            }
+
+            if (!confirm('确定要删除此错题吗？此操作不可恢复。')) {
+                return;
+            }
+
+            fetch(`http://localhost:5010/api/mistake-notes/${mistakeId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${sessionToken}`
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('删除成功');
+                    loadMistakeNotes(currentPage);
+                    loadMistakeStats();
+                } else {
+                    alert('删除失败：' + (data.message || '未知错误'));
+                }
+            })
+            .catch(error => {
+                console.error('删除错题失败:', error);
+                alert('删除失败，请稍后重试');
+            });
+        }
+
+        // 更新分页信息
+        function updatePagination(pagination) {
+            const paginationContainer = document.getElementById('pagination');
+            if (!paginationContainer || !pagination) return;
+            
+            const { page, pages, per_page, total } = pagination;
+            
+            if (pages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '<div class="flex items-center justify-center space-x-2">';
+            
+            // 上一页按钮
+            if (page > 1) {
+                paginationHTML += `
+                    <button onclick="loadMistakeNotes(${page - 1})" class="px-3 py-1 rounded-lg bg-white border border-neutral-300 text-neutral-700 hover:bg-neutral-50 transition-colors">
+                        <i class="fa fa-chevron-left"></i>
+                    </button>
+                `;
+            }
+            
+            // 页码按钮
+            for (let i = 1; i <= pages; i++) {
+                if (i === page) {
+                    paginationHTML += `
+                        <button class="px-3 py-1 rounded-lg bg-primary text-white">${i}</button>
+                    `;
+                } else if (i === 1 || i === pages || (i >= page - 1 && i <= page + 1)) {
+                    paginationHTML += `
+                        <button onclick="loadMistakeNotes(${i})" class="px-3 py-1 rounded-lg bg-white border border-neutral-300 text-neutral-700 hover:bg-neutral-50 transition-colors">${i}</button>
+                    `;
+                } else if (i === page - 2 || i === page + 2) {
+                    paginationHTML += '<span class="px-2">...</span>';
+                }
+            }
+            
+            // 下一页按钮
+            if (page < pages) {
+                paginationHTML += `
+                    <button onclick="loadMistakeNotes(${page + 1})" class="px-3 py-1 rounded-lg bg-white border border-neutral-300 text-neutral-700 hover:bg-neutral-50 transition-colors">
+                        <i class="fa fa-chevron-right"></i>
+                    </button>
+                `;
+            }
+            
+            paginationHTML += '</div>';
+            paginationContainer.innerHTML = paginationHTML;
+        }
+
+        // 添加错题按钮
+        document.getElementById('add-mistake-btn').addEventListener('click', function() {
+            alert('添加错题功能将在此实现');
+        });
+
+        // 搜索功能
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            // 这里可以实现搜索逻辑
+            console.log('搜索:', searchTerm);
+        });
+
+        // 科目筛选
+        document.getElementById('subject-filter').addEventListener('change', function(e) {
+            const subject = e.target.value;
+            // 这里可以实现筛选逻辑
+            console.log('筛选科目:', subject);
+        });
+
+        // 数据将在登录验证后通过API加载
+    </script>
+</body>
+</html>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-neutral-200 py-6">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-neutral-500 text-sm">&copy; 2025 智能学习辅助系统. 保留所有权利.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-question-circle"></i> 帮助中心
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-file-text-o"></i> 使用条款
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-shield"></i> 隐私政策
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 添加错题模态框 -->
+    <div id="add-mistake-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-neutral-800">添加错题</h3>
+                <button id="close-modal" class="text-neutral-400 hover:text-neutral-600 transition-colors">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="add-mistake-form">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-neutral-700 mb-2">题目内容</label>
+                        <textarea class="w-full bg-neutral-100 border-0 rounded-lg p-4 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20" rows="4" placeholder="请输入题目内容..."></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-neutral-700 mb-2">科目</label>
+                            <select class="w-full bg-neutral-100 border-0 rounded-lg py-2 px-4 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20">
+                                <option>数学</option>
+                                <option>物理</option>
+                                <option>化学</option>
+                                <option>英语</option>
+                                <option>语文</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-neutral-700 mb-2">知识点标签</label>
+                            <input type="text" class="w-full bg-neutral-100 border-0 rounded-lg py-2 px-4 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="例如：二次函数, 最值问题">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-neutral-700 mb-2">错误原因分析</label>
+                        <textarea class="w-full bg-neutral-100 border-0 rounded-lg p-4 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20" rows="3" placeholder="请分析错误原因..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-neutral-700 mb-2">正确解法</label>
+                        <textarea class="w-full bg-neutral-100 border-0 rounded-lg p-4 text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary/20" rows="4" placeholder="请输入正确解法..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="mt-6 flex justify-end space-x-4">
+                    <button type="button" id="cancel-btn" class="bg-white border border-neutral-300 text-neutral-700 px-5 py-2.5 rounded-lg font-medium hover:bg-neutral-50 transition-colors">取消</button>
+                    <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-medium transition-colors shadow-sm">保存错题</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // API配置
+        const API_BASE_URL = 'http://localhost:5010/api';
+        const AUTH_API_URL = 'http://localhost:5003/api';
+        
+        // 检查登录状态
+        async function checkLoginStatus() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            const username = localStorage.getItem('username');
+            
+            if (!sessionToken) {
+                window.location.href = '登录.html';
+                return false;
+            }
+            
+            try {
+                const response = await fetch(`${AUTH_API_URL}/auth/validate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ session_token: sessionToken })
+                });
+                
+                const result = await response.json();
+                if (result.status === 'success') {
+                    updateUsername(result.username);
+                    return true;
+                } else {
+                    localStorage.removeItem('sessionToken');
+                    localStorage.removeItem('username');
+                    window.location.href = '登录.html';
+                    return false;
+                }
+            } catch (error) {
+                console.log('验证会话失败:', error);
+                localStorage.removeItem('sessionToken');
+                localStorage.removeItem('username');
+                window.location.href = '登录.html';
+                return false;
+            }
+        }
+        
+        // 更新页面上的用户名
+        function updateUsername(username) {
+            const usernameElement = document.getElementById('username');
+            if (usernameElement) {
+                usernameElement.textContent = username;
+            }
+        }
+        
+        // 退出登录
+        async function logout() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            if (sessionToken) {
+                try {
+                    await fetch(`${AUTH_API_URL}/auth/logout`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ session_token: sessionToken })
+                    });
+                } catch (error) {
+                    console.log('登出请求失败:', error);
+                }
+            }
+            
+            localStorage.removeItem('sessionToken');
+            localStorage.removeItem('username');
+            window.location.href = '登录.html';
+        }
+        
+        // 获取错题统计数据
+        async function loadMistakeStats() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/mistake-notes/stats`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    updateStatsDisplay(result.data);
+                } else {
+                    console.error('获取统计数据失败:', result.message);
+                }
+            } catch (error) {
+                console.error('获取统计数据失败:', error);
+            }
+        }
+        
+        // 更新统计显示
+        function updateStatsDisplay(data) {
+            // 更新总错题数
+            const totalElement = document.querySelector('.text-4xl.font-bold.text-primary');
+            if (totalElement) totalElement.textContent = data.total || 0;
+            
+            // 更新各科目统计 - 根据实际API返回的数据结构更新
+            const subjects = data.subjects || [];
+            const subjectStats = {};
+            
+            // 将subjects数组转换为对象格式便于查找
+            subjects.forEach(subject => {
+                subjectStats[subject.name] = subject.total;
+            });
+            
+            // 数学统计
+            const mathElement = document.querySelector('.grid-cols-3 .text-2xl.font-bold');
+            if (mathElement) mathElement.textContent = subjectStats['数学'] || subjectStats['math'] || 0;
+            
+            // 物理统计
+            const physicsElement = document.querySelectorAll('.grid-cols-3 .text-2xl.font-bold')[1];
+            if (physicsElement) physicsElement.textContent = subjectStats['物理'] || subjectStats['physics'] || 0;
+            
+            // 化学统计
+            const chemistryElement = document.querySelectorAll('.grid-cols-3 .text-2xl.font-bold')[2];
+            if (chemistryElement) chemistryElement.textContent = subjectStats['化学'] || subjectStats['chemistry'] || 0;
+            
+            // 更新右上角的统计
+            const currentCountElement = document.getElementById('current-count');
+            const totalCountElement = document.getElementById('total-count');
+            if (currentCountElement) currentCountElement.textContent = data.total || 0;
+            if (totalCountElement) totalCountElement.textContent = data.total || 0;
+        }
+        
+        // 获取错题列表
+        async function loadMistakeNotes(page = 1, subject = '', search = '') {
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const params = new URLSearchParams({
+                    page: page,
+                    per_page: 10
+                });
+                
+                if (subject) params.append('subject', subject);
+                if (search) params.append('search', search);
+                
+                const response = await fetch(`${API_BASE_URL}/mistake-notes?${params}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    renderMistakeList(result.data, result.pagination?.total || 0);
+                    updatePagination(result.pagination);
+                } else {
+                    console.error('获取错题列表失败:', result.message);
+                    renderMistakeList([], 0);
+                }
+            } catch (error) {
+                console.error('获取错题列表失败:', error);
+                renderMistakeList([]);
+            }
+        }
+        
+        // 显示空状态
+        function showEmptyState() {
+            renderMistakeList([]);
+        }
+        
+        // 获取难度样式类
+        function getDifficultyClass(difficulty) {
+            const classes = {
+                'easy': 'bg-success/10 text-success',
+                'medium': 'bg-warning/10 text-warning',
+                'hard': 'bg-danger/10 text-danger'
+            };
+            return classes[difficulty] || classes['medium'];
+        }
+        
+        // 获取难度文本
+        function getDifficultyText(difficulty) {
+            const texts = {
+                'easy': '简单',
+                'medium': '中等',
+                'hard': '困难'
+            };
+            return texts[difficulty] || '中等';
+        }
+        
+        // 格式化日期
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // 添加错题
+        async function addMistakeNote(formData) {
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/mistake-notes`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        title: formData.title || '新错题',
+                        subject: formData.subject,
+                        difficulty: formData.difficulty || '中等',
+                        question_content: formData.question,
+                        correct_solution: formData.answer,
+                        mistake_reason: formData.mistake_answer,
+                        tags: formData.notes ? formData.notes.split(',').map(tag => tag.trim()).filter(tag => tag) : [],
+                        source_type: 'manual'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showMessage('错题添加成功！', 'success');
+                    document.getElementById('add-mistake-modal').classList.add('hidden');
+                    loadMistakeNotes();
+                } else {
+                    showMessage('添加失败：' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('添加错题失败:', error);
+                showMessage('添加失败，请稍后重试', 'error');
+            }
+        }
+        
+        // 删除错题
+        async function deleteMistakeNote(noteId) {
+            if (!confirm('确定要删除这道错题吗？')) return;
+            
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/mistake-notes/${noteId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showMessage('错题已删除', 'success');
+                    loadMistakeNotes();
+                } else {
+                    showMessage('删除失败：' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('删除错题失败:', error);
+                showMessage('删除失败，请稍后重试', 'error');
+            }
+        }
+        
+        // 批量删除错题
+        async function batchDeleteMistakeNotes() {
+            const checkboxes = document.querySelectorAll('#mistake-list input[type="checkbox"]:checked');
+            if (checkboxes.length === 0) {
+                showMessage('请选择要删除的错题', 'error');
+                return;
+            }
+            
+            if (!confirm(`确定要删除选中的 ${checkboxes.length} 道错题吗？`)) return;
+            
+            const noteIds = Array.from(checkboxes).map(cb => parseInt(cb.value));
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/mistake-notes/batch-delete`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ note_ids: noteIds })
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showMessage(result.message, 'success');
+                    loadMistakeNotes();
+                    loadMistakeStats();
+                } else {
+                    showMessage('批量删除失败：' + result.message, 'error');
+                }
+            } catch (error) {
+                console.error('批量删除失败:', error);
+                showMessage('批量删除失败，请稍后重试', 'error');
+            }
+        }
+        
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查登录状态
+            checkLoginStatus().then(isLoggedIn => {
+                if (isLoggedIn) {
+                    // 加载数据
+                    loadMistakeStats();
+                    loadMistakeNotes();
+                }
+            });
+            
+            // 用户菜单交互
+            const userMenuButton = document.getElementById('user-menu-button');
+            const userMenu = document.getElementById('user-menu');
+            
+            if (userMenuButton && userMenu) {
+                userMenuButton.addEventListener('click', function() {
+                    userMenu.classList.toggle('hidden');
+                });
+                
+                document.addEventListener('click', function(event) {
+                    if (!userMenuButton.contains(event.target) && !userMenu.contains(event.target)) {
+                        userMenu.classList.add('hidden');
+                    }
+                });
+            }
+            
+            // 移动端菜单交互
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            
+            // 添加错题模态框交互
+            const addMistakeBtn = document.getElementById('add-mistake-btn');
+            const addMistakeModal = document.getElementById('add-mistake-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const addMistakeForm = document.getElementById('add-mistake-form');
+            
+            if (addMistakeBtn && addMistakeModal) {
+                addMistakeBtn.addEventListener('click', function() {
+                    addMistakeModal.classList.remove('hidden');
+                });
+                
+                closeModalBtn.addEventListener('click', function() {
+                    addMistakeModal.classList.add('hidden');
+                });
+                
+                cancelBtn.addEventListener('click', function() {
+                    addMistakeModal.classList.add('hidden');
+                });
+                
+                addMistakeModal.addEventListener('click', function(e) {
+                    if (e.target === addMistakeModal) {
+                        addMistakeModal.classList.add('hidden');
+                    }
+                });
+                
+                addMistakeForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = {
+                        question: this.querySelector('textarea[placeholder="请输入题目内容..."]').value,
+                        answer: this.querySelector('textarea[placeholder="请输入正确解法..."]').value,
+                        mistake_answer: this.querySelector('textarea[placeholder="请分析错误原因..."]').value,
+                        subject: this.querySelector('select').value,
+                        difficulty: 'medium', // 可以从表单获取
+                        notes: this.querySelector('input[placeholder="例如：二次函数, 最值问题"]').value
+                    };
+                    
+                    if (!formData.question || !formData.answer) {
+                        alert('请填写题目内容和正确解法');
+                        return;
+                    }
+                    
+                    addMistakeNote(formData);
+                });
+            }
+            
+            // 筛选和搜索功能
+            const subjectFilter = document.getElementById('subject-filter');
+            const searchInput = document.getElementById('search-input');
+            const filterBtn = document.getElementById('filter-btn');
+            
+            if (filterBtn) {
+                filterBtn.addEventListener('click', function() {
+                    const subject = subjectFilter ? subjectFilter.value : '';
+                    const search = searchInput ? searchInput.value : '';
+                    loadMistakeNotes(1, subject, search);
+                });
+            }
+            
+            // 批量删除功能
+            const batchDeleteBtn = document.getElementById('batch-delete-btn');
+            if (batchDeleteBtn) {
+                batchDeleteBtn.addEventListener('click', batchDeleteMistakeNotes);
+            }
+        });
+    </script>
+</body>
+</html>

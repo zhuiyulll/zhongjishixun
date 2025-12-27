@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - 智能学习系统</title>
+    <!-- 引入Tailwind CSS框架 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入字体图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 自定义样式 -->
+    <style>
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+            .hover-lift {
+                transition: transform 0.2s, box-shadow 0.2s;
+            }
+            .hover-lift:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+            .gradient-bg {
+                background: linear-gradient(135deg, #165DFF 0%, #722ED1 100%);
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+        }
+    </style>
+    <!-- Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    // 自定义颜色配置
+                    colors: {
+                        primary: '#165DFF',       // 主色调：蓝色，用于主要按钮、重点内容
+                        secondary: '#36CFC9',     // 辅助色：青色，用于次要强调
+                        accent: '#722ED1',        // 强调色：紫色，用于特殊标记
+                        warning: '#FF7D00',       // 警告色：橙色，用于提示和警告
+                        danger: '#F53F3F',        // 危险色：红色，用于错误和删除操作
+                        success: '#00B42A',       // 成功色：绿色，用于成功状态
+                        neutral: {                // 中性色系列：用于文本、背景等
+                            100: '#F2F3F5',       // 最浅：用于背景
+                            200: '#E5E6EB',       // 浅灰：用于分隔线
+                            300: '#C9CDD4',       // 中浅灰：用于边框
+                            400: '#86909C',       // 中灰：用于次要文本
+                            500: '#4E5969',       // 深灰：用于一般文本
+                            600: '#272E3B',       // 更深灰：用于标题
+                            700: '#1D2129',       // 最深：用于重要标题
+                        }
+                    },
+                    // 自定义字体配置
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],  // 设置默认字体为Inter
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-neutral-100 text-neutral-700 min-h-screen flex flex-col">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo和名称 -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 gradient-bg text-white p-2 rounded-lg mr-3">
+                        <i class="fa fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-neutral-700">智能学习辅助系统</h1>
+                    </div>
+                </div>
+                
+                <!-- 导航链接 - 桌面版 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="photo-search.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-camera mr-2"></i>拍照搜题
+                    </a>
+                    <a href="homework-check.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-line-chart mr-2"></i>作业批改
+                    </a>
+                    <a href="错题本.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-archive mr-2"></i>错题本
+                    </a>
+                    <a href="个人主页.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                        <i class="fa fa-user mr-2"></i>个人主页
+                    </a>
+                </nav>
+
+                <!-- 用户信息 -->
+                <div class="flex items-center space-x-4">
+                    <span id="username-display" class="text-neutral-600 hidden md:block">
+                        <i class="fa fa-user-circle mr-2"></i>
+                        <span id="username-text">用户</span>
+                    </span>
+                    <button id="logout-btn" class="text-neutral-500 hover:text-danger transition-colors">
+                        <i class="fa fa-sign-out mr-2"></i>退出
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow">
+        <!-- 欢迎区域 -->
+        <section class="gradient-bg text-white py-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold mb-4">欢迎使用智能学习辅助系统</h2>
+                <p class="text-xl opacity-90 mb-8">AI驱动的学习工具，让学习更高效、更智能</p>
+                <div class="flex justify-center items-center space-x-4">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg px-6 py-3">
+                        <i class="fa fa-user mr-2"></i>
+                        <span id="welcome-username">用户</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能卡片区域 -->
+        <section class="py-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-2xl font-bold text-center text-neutral-700 mb-12">选择您需要的功能</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 拍照搜题卡片 -->
+                    <div class="bg-white rounded-xl p-8 card-shadow hover-lift cursor-pointer" onclick="navigateToFeature('photo-search.html')">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fa fa-camera text-3xl text-primary"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-neutral-700 mb-4">拍照搜题</h4>
+                            <p class="text-neutral-500 mb-6">上传题目图片，AI智能识别并提供详细解答过程</p>
+                            <div class="flex justify-center space-x-4 text-sm text-neutral-400">
+                                <span><i class="fa fa-image mr-1"></i>图片识别</span>
+                                <span><i class="fa fa-search mr-1"></i>智能搜索</span>
+                                <span><i class="fa fa-lightbulb-o mr-1"></i>详细解析</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 作业批改卡片 -->
+                    <div class="bg-white rounded-xl p-8 card-shadow hover-lift cursor-pointer" onclick="navigateToFeature('homework-check.html')">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fa fa-line-chart text-3xl text-success"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-neutral-700 mb-4">作业批改</h4>
+                            <p class="text-neutral-500 mb-6">上传作业内容，AI自动批改并提供改进建议</p>
+                            <div class="flex justify-center space-x-4 text-sm text-neutral-400">
+                                <span><i class="fa fa-check-circle mr-1"></i>智能批改</span>
+                                <span><i class="fa fa-chart-bar mr-1"></i>成绩分析</span>
+                                <span><i class="fa fa-comments mr-1"></i>改进建议</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 错题本卡片 -->
+                    <div class="bg-white rounded-xl p-8 card-shadow hover-lift cursor-pointer" onclick="navigateToFeature('错题本.html')">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fa fa-archive text-3xl text-accent"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-neutral-700 mb-4">错题本</h4>
+                            <p class="text-neutral-500 mb-6">收集整理错题，针对性复习提高学习效率</p>
+                            <div class="flex justify-center space-x-4 text-sm text-neutral-400">
+                                <span><i class="fa fa-bookmark mr-1"></i>错题收集</span>
+                                <span><i class="fa fa-tags mr-1"></i>分类管理</span>
+                                <span><i class="fa fa-redo mr-1"></i>复习练习</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用统计区域 -->
+        <section class="bg-white py-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-2xl font-bold text-center text-neutral-700 mb-12">您的学习统计</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-primary mb-2" id="search-count">0</div>
+                        <div class="text-neutral-500">搜题次数</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-success mb-2" id="check-count">0</div>
+                        <div class="text-neutral-500">批改次数</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-accent mb-2" id="mistake-count">0</div>
+                        <div class="text-neutral-500">错题数量</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-warning mb-2" id="study-days">0</div>
+                        <div class="text-neutral-500">学习天数</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-neutral-200 py-6">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-neutral-500 text-sm">&copy; 2025 智能学习辅助系统. 保留所有权利.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-question-circle"></i> 帮助中心
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-file-text-o"></i> 使用条款
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-shield"></i> 隐私政策
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 首页脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查登录状态
+            checkLoginStatus();
+            
+            // 设置退出按钮事件
+            document.getElementById('logout-btn').addEventListener('click', logout);
+            
+            // 加载用户统计数据
+            loadUserStats();
+        });
+
+        // 检查登录状态
+        async function checkLoginStatus() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            const username = localStorage.getItem('username');
+            
+            if (!sessionToken || !username) {
+                // 未登录，跳转到登录页面
+                window.location.href = '登录.html';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:5003/api/auth/validate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ session_token: sessionToken })
+                });
+                
+                const result = await response.json();
+                if (result.status !== 'success') {
+                    // 会话无效，清除登录信息并跳转
+                    localStorage.removeItem('sessionToken');
+                    localStorage.removeItem('username');
+                    window.location.href = '登录.html';
+                    return;
+                }
+                
+                // 更新用户名显示
+                updateUsernameDisplay(username);
+                
+            } catch (error) {
+                console.log('验证会话失败:', error);
+                localStorage.removeItem('sessionToken');
+                localStorage.removeItem('username');
+                window.location.href = '登录.html';
+            }
+        }
+
+        // 更新用户名显示
+        function updateUsernameDisplay(username) {
+            document.getElementById('username-text').textContent = username;
+            document.getElementById('welcome-username').textContent = username;
+        }
+
+        // 导航到功能页面
+        function navigateToFeature(url) {
+            window.location.href = url;
+        }
+
+        // 退出登录
+        async function logout() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            if (sessionToken) {
+                try {
+                    await fetch('http://localhost:5003/api/auth/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ session_token: sessionToken })
+                    });
+                } catch (error) {
+                    console.log('退出请求失败:', error);
+                }
+            }
+            
+            // 清除本地存储
+            localStorage.removeItem('sessionToken');
+            localStorage.removeItem('username');
+            
+            // 跳转到登录页面
+            window.location.href = '登录.html';
+        }
+
+        // 加载用户统计数据
+        async function loadUserStats() {
+            // 这里可以调用API获取真实的用户统计数据
+            // 目前使用模拟数据
+            const stats = {
+                searchCount: Math.floor(Math.random() * 100) + 20,
+                checkCount: Math.floor(Math.random() * 50) + 10,
+                mistakeCount: Math.floor(Math.random() * 30) + 5,
+                studyDays: Math.floor(Math.random() * 30) + 1
+            };
+            
+            // 动画更新统计数据
+            animateNumber('search-count', stats.searchCount);
+            animateNumber('check-count', stats.checkCount);
+            animateNumber('mistake-count', stats.mistakeCount);
+            animateNumber('study-days', stats.studyDays);
+        }
+
+        // 数字动画效果
+        function animateNumber(elementId, targetNumber) {
+            const element = document.getElementById(elementId);
+            const duration = 2000; // 2秒动画
+            const steps = 60; // 60步
+            const increment = targetNumber / steps;
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= targetNumber) {
+                    current = targetNumber;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, duration / steps);
+        }
+    </script>
+</body>
+</html>

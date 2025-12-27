@@ -1,0 +1,378 @@
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Serving Flask app 'mistake_notes_manager'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5010
+ * Running on http://10.147.175.110:5010
+Press CTRL+C to quit
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\text_extraction_service.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\example.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\homework_correction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\homework_correction_service.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\homework_correction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\homework_correction_service.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_database.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\frontend_server.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\frontend_server.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\frontend_server.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\security_middleware.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\security_middleware.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\security_middleware.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\text_extraction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\text_extraction_service.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_config.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_config.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_config.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_migration.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_migration.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_migration.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\homework_correction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\homework_correction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\text_extraction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\text_extraction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\text_extraction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_migration.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\security_middleware.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\database_config.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\frontend_server.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\homework_correction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\text_extraction_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\user_database.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\photo_question_search_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\similar_question_generator.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\auth_service.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\check_db_simple.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\check_users.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\example.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\mistake_notes_database.py', reloading
+ * Detected change in 'C:\\Users\\16685\\Documents\\xwechat_files\\wxid_b6mptc96cq2i22_9481\\msg\\file\\2025-12\\实训重写 (3) - 副本\\实训重写 (3) - 副本\\实训重写\\backend\\photo_search.py', reloading
+========================================
+    错题本服务启动中...
+========================================
+服务地址: http://localhost:5010
+API文档:
+- GET  /api/health - 健康检查
+- GET  /api/auth/check-login - 检查登录状态
+- GET  /api/mistake-notes - 获取错题列表
+- GET  /api/mistake-notes/<id> - 获取错题详情
+- POST /api/mistake-notes - 添加错题
+- PUT  /api/mistake-notes/<id> - 更新错题
+- DELETE /api/mistake-notes/<id> - 删除错题
+- GET  /api/mistake-notes/stats - 获取统计信息
+- POST /api/mistake-notes/upload-image - 上传图片
+- POST /api/mistake-notes/from-correction - 从批改添加错题
+- POST /api/mistake-notes/from-photo-search - 从搜题添加错题
+========================================
+ * Restarting with watchdog (windowsapi)
+ * Debugger is active!
+ * Debugger PIN: 846-024-482

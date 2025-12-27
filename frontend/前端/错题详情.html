@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错题详情 - 智能学习系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        'primary/5': 'rgba(22, 93, 255, 0.05)',
+                        'primary/10': 'rgba(22, 93, 255, 0.1)',
+                        'primary/30': 'rgba(22, 93, 255, 0.3)',
+                        'primary/80': 'rgba(22, 93, 255, 0.8)',
+                        'primary/90': 'rgba(22, 93, 255, 0.9)',
+                        neutral: {
+                            50: '#FAFAFA',
+                            100: '#F5F5F5',
+                            200: '#E5E5E5',
+                            300: '#D4D4D4',
+                            400: '#A3A3A3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#171717',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="网页.css" rel="stylesheet">
+    
+    <!-- 同类题表格美化样式 -->
+    <style>
+        /* 同类题表格美化样式 */
+        .similar-questions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .similar-questions-table th {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+        
+        .similar-questions-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 14px;
+            line-height: 1.6;
+            vertical-align: top;
+        }
+        
+        .similar-questions-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .similar-questions-table tr:nth-child(even) {
+            background-color: #F9FAFB;
+        }
+        
+        .similar-questions-table tr:hover {
+            background-color: #F3E8FF;
+            transition: background-color 0.3s ease;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(139, 92, 246, 0.15);
+        }
+        
+        /* 难度等级样式 */
+        .difficulty-easy {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+        }
+        
+        .difficulty-medium {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            color: white;
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+        }
+        
+        .difficulty-hard {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+            color: white;
+            box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* 同类题内容容器样式 */
+        #similarQuestionsContent {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        #similarQuestionsContent table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        #similarQuestionsContent table th {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+        
+        #similarQuestionsContent table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 14px;
+            line-height: 1.6;
+            vertical-align: top;
+        }
+        
+        #similarQuestionsContent table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        #similarQuestionsContent table tr:nth-child(even) {
+            background-color: #F9FAFB;
+        }
+        
+        #similarQuestionsContent table tr:hover {
+            background-color: #F3E8FF;
+            transition: background-color 0.3s ease;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(139, 92, 246, 0.15);
+        }
+        
+        /* 表格容器响应式样式 */
+        .table-responsive {
+            overflow-x: auto;
+            margin: 16px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 同类题统计卡片样式 */
+        .similar-stats-card {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 20px 0;
+            box-shadow: 0 8px 12px rgba(139, 92, 246, 0.3);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .similar-stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+        }
+        
+        .similar-stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        
+        .similar-stat-label {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        /* 表格加载动画 */
+        @keyframes similarTableFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        #similarQuestionsContent table {
+            animation: similarTableFadeIn 0.6s ease-out;
+        }
+        
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            #similarQuestionsContent table {
+                font-size: 12px;
+            }
+            
+            #similarQuestionsContent table th,
+            #similarQuestionsContent table td {
+                padding: 12px 16px;
+            }
+            
+            .similar-stats-card {
+                padding: 16px;
+                gap: 12px;
+            }
+            
+            .similar-stat-value {
+                font-size: 20px;
+            }
+            
+            .similar-stat-label {
+                font-size: 12px;
+            }
+        }
+        
+        /* 其他内容样式 */
+        #similarQuestionsContent h1,
+        #similarQuestionsContent h2,
+        #similarQuestionsContent h3,
+        #similarQuestionsContent h4 {
+            margin-top: 24px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #1F2937;
+        }
+        
+        #similarQuestionsContent p {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        #similarQuestionsContent ul,
+        #similarQuestionsContent ol {
+            margin-bottom: 16px;
+            padding-left: 20px;
+        }
+        
+        #similarQuestionsContent li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-200 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- 网站标志 -->
+            <div class="flex items-center space-x-2">
+                <div class="bg-primary text-white p-2 rounded-lg">
+                    <i class="fa fa-graduation-cap text-xl"></i>
+                </div>
+                <h1 class="text-xl font-bold text-neutral-800">智能学习辅助系统</h1>
+            </div>
+            
+            <!-- 桌面版导航链接 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="photo-search.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-camera mr-2"></i>拍照搜题
+                </a>
+                <a href="homework-check.html#progress" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-line-chart mr-2"></i>作业批改
+                </a>
+                <a href="错题本.html" class="text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-archive mr-2"></i>错题本
+                </a>
+            </nav>
+            
+            <!-- 用户菜单 -->
+            <div class="relative">
+                <button id="userMenuBtn" class="flex items-center space-x-2 focus:outline-none">
+                    <img src="https://picsum.photos/id/64/200" alt="用户头像" class="w-8 h-8 rounded-full object-cover border-2 border-gray-200">
+                    <span id="username" class="hidden md:inline text-sm font-medium text-neutral-700">张明</span>
+                    <i class="fa fa-chevron-down text-xs text-neutral-500"></i>
+                </button>
+                
+                <!-- 用户下拉菜单 -->
+                <div id="userMenu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-1 hidden transition-all duration-200 z-50">
+                    <a href="#" class="block px-4 py-2 text-sm text-neutral-700 hover:bg-gray-100">
+                        <i class="fa fa-user-circle mr-2"></i>个人资料
+                    </a>
+                    <a href="#" class="block px-4 py-2 text-sm text-neutral-700 hover:bg-gray-100">
+                        <i class="fa fa-cog mr-2"></i>设置
+                    </a>
+                    <div class="border-t border-gray-100 my-1"></div>
+                    <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+                        <i class="fa fa-sign-out mr-2"></i>退出登录
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobileMenuBtn" class="md:hidden text-neutral-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-2">
+                <a href="photo-search.html" class="block py-3 text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-camera mr-2"></i>拍照搜题
+                </a>
+                <a href="homework-check.html#progress" class="block py-3 text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-line-chart mr-2"></i>作业批改
+                </a>
+                <a href="错题本.html" class="block py-3 text-neutral-500 hover:text-primary transition-colors flex items-center">
+                    <i class="fa fa-archive mr-2"></i>错题本
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- 页面标题区域 -->
+        <section class="mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-neutral-700">错题详情</h2>
+                    <p class="text-neutral-500 mt-1">查看错题内容和详细解析</p>
+                </div>
+                <a href="错题本.html" class="bg-white border border-gray-300 hover:bg-gray-50 text-neutral-700 font-medium py-2 px-4 rounded-lg transition-colors flex items-center">
+                    <i class="fa fa-arrow-left mr-2"></i>返回错题本
+                </a>
+            </div>
+        </section>
+
+        <!-- 错题基本信息 -->
+        <section id="mistakeInfo" class="mb-8">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h3 id="mistakeTitle" class="text-xl font-bold text-neutral-800 mb-2">数学错题</h3>
+                        <div class="flex items-center space-x-4 text-sm text-neutral-500">
+                            <span id="mistakeSubject" class="flex items-center">
+                                <i class="fa fa-book mr-1"></i>数学
+                            </span>
+                            <span id="mistakeDate" class="flex items-center">
+                                <i class="fa fa-calendar mr-1"></i>2025-01-15
+                            </span>
+                            <span id="mistakeDifficulty" class="flex items-center">
+                                <i class="fa fa-signal mr-1"></i>中等
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button id="editMistakeBtn" class="bg-white border border-gray-300 hover:bg-gray-50 text-neutral-700 font-medium py-2 px-4 rounded-lg transition-colors">
+                            <i class="fa fa-edit mr-2"></i>编辑
+                        </button>
+                        <button id="deleteMistakeBtn" class="bg-red-50 border border-red-200 hover:bg-red-100 text-red-600 font-medium py-2 px-4 rounded-lg transition-colors">
+                            <i class="fa fa-trash mr-2"></i>删除
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 标签 -->
+                <div id="mistakeTags" class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-medium rounded-full">二次函数</span>
+                    <span class="px-3 py-1 bg-green-50 text-green-600 text-xs font-medium rounded-full">函数图像</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 题目内容 -->
+        <section id="questionContent" class="mb-8">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h3 class="text-xl font-bold text-neutral-800 mb-4 flex items-center">
+                    <i class="fa fa-file-text-o mr-2 text-primary"></i>题目内容
+                </h3>
+                <div id="questionText" class="bg-gray-50 p-4 rounded-lg text-sm text-neutral-700 whitespace-pre-wrap"></div>
+                
+                <!-- 题目图片 -->
+                <div id="questionImageContainer" class="mt-4 hidden">
+                    <h4 class="text-sm font-medium text-neutral-700 mb-2">题目图片</h4>
+                    <img id="questionImage" src="" alt="题目图片" class="max-w-full h-auto rounded-lg border border-gray-200">
+                </div>
+            </div>
+        </section>
+
+        <!-- 错误原因 -->
+        <section id="mistakeReason" class="mb-8">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h3 class="text-xl font-bold text-neutral-800 mb-4 flex items-center">
+                    <i class="fa fa-exclamation-triangle mr-2 text-orange-500"></i>错误原因
+                </h3>
+                <div id="mistakeReasonText" class="bg-orange-50 p-4 rounded-lg text-sm text-neutral-700 whitespace-pre-wrap"></div>
+            </div>
+        </section>
+
+        <!-- 正确解答 -->
+        <section id="correctSolution" class="mb-8">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h3 class="text-xl font-bold text-neutral-800 mb-4 flex items-center">
+                    <i class="fa fa-lightbulb-o mr-2 text-primary"></i>正确解答
+                </h3>
+                <div id="solutionText" class="bg-blue-50 p-4 rounded-lg text-sm text-neutral-700 whitespace-pre-wrap"></div>
+            </div>
+        </section>
+
+        <!-- 操作按钮 -->
+        <section class="mb-8">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex flex-wrap gap-4">
+                    <button id="printBtn" class="flex-1 bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                        <i class="fa fa-print mr-2"></i>打印错题
+                    </button>
+                    <button id="exportBtn" class="flex-1 bg-white border border-gray-300 hover:bg-gray-50 text-neutral-700 font-medium py-2 px-4 rounded-lg transition-colors">
+                        <i class="fa fa-download mr-2"></i>导出PDF
+                    </button>
+                    <button id="shareBtn" class="flex-1 bg-white border border-gray-300 hover:bg-gray-50 text-neutral-700 font-medium py-2 px-4 rounded-lg transition-colors">
+                        <i class="fa fa-share-alt mr-2"></i>分享错题
+                    </button>
+                    <button id="generateSimilarBtn" class="flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition-all transform hover:scale-105 shadow-md">
+                        <i class="fa fa-magic mr-2"></i>生成同类题
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 同类题生成结果 -->
+        <section id="similarQuestionsSection" class="mb-8 hidden">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-neutral-800">
+                        <i class="fa fa-magic text-purple-500 mr-2"></i>同类练习题
+                    </h2>
+                    <button id="closeSimilarBtn" class="text-gray-400 hover:text-gray-600 transition-colors">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- 加载状态 -->
+                <div id="similarLoading" class="hidden text-center py-8">
+                    <div class="inline-flex items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-500 mr-3"></div>
+                        <span class="text-neutral-600">正在生成同类练习题，请稍候...</span>
+                    </div>
+                </div>
+                
+                <!-- 生成结果 -->
+                <div id="similarQuestionsResult" class="hidden">
+                    <div class="mb-4 p-4 bg-purple-50 rounded-lg border border-purple-200">
+                        <p class="text-sm text-purple-700">
+                            <i class="fa fa-info-circle mr-2"></i>
+                            以下是根据当前错题生成的同类练习题，建议您完成这些练习以巩固知识点。
+                        </p>
+                    </div>
+                    <div id="similarQuestionsContent" class="prose prose-sm max-w-none">
+                        <!-- 同类题内容将在这里显示 -->
+                    </div>
+                </div>
+                
+                <!-- 错误状态 -->
+                <div id="similarError" class="hidden">
+                    <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                        <p class="text-red-700">
+                            <i class="fa fa-exclamation-triangle mr-2"></i>
+                            生成同类练习题时出现错误，请稍后重试。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 相关错题推荐 -->
+        <section class="mb-8">
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h3 class="text-xl font-bold text-neutral-800 mb-6 flex items-center">
+                    <i class="fa fa-lightbulb-o mr-2 text-primary"></i>相关错题推荐
+                </h3>
+                
+                <div id="relatedMistakes" class="space-y-4">
+                    <!-- 相关错题将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white border-t border-neutral-200 py-6">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-neutral-500 text-sm">&copy; 2025 智能学习辅助系统. 保留所有权利.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-question-circle"></i> 帮助中心
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-file-text-o"></i> 使用条款
+                    </a>
+                    <a href="#" class="text-neutral-500 hover:text-primary transition-colors">
+                        <i class="fa fa-shield"></i> 隐私政策
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 编辑错题模态框 -->
+    <div id="editMistakeModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <h3 class="text-xl font-bold text-neutral-800 mb-6">编辑错题</h3>
+            
+            <form id="editMistakeForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">标题</label>
+                    <input type="text" id="editTitle" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">科目</label>
+                    <select id="editSubject" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="数学">数学</option>
+                        <option value="物理">物理</option>
+                        <option value="化学">化学</option>
+                        <option value="英语">英语</option>
+                        <option value="语文">语文</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">难度</label>
+                    <select id="editDifficulty" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="简单">简单</option>
+                        <option value="中等">中等</option>
+                        <option value="困难">困难</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">错误原因</label>
+                    <textarea id="editMistakeReason" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">正确解答</label>
+                    <textarea id="editSolution" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-neutral-700 mb-2">标签（用逗号分隔）</label>
+                    <input type="text" id="editTags" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" placeholder="例如：二次函数,函数图像">
+                </div>
+                
+                <div class="flex justify-end space-x-4 pt-4">
+                    <button type="button" id="cancelEditBtn" class="bg-white border border-gray-300 hover:bg-gray-50 text-neutral-700 font-medium py-2 px-6 rounded-lg transition-colors">
+                        取消
+                    </button>
+                    <button type="submit" class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-lg transition-colors">
+                        保存修改
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载时检查登录状态和加载错题详情
+        window.onload = function() {
+            checkLoginStatus();
+            loadMistakeDetail();
+            setupEventListeners();
+        };
+
+        // 获取错题ID
+        function getMistakeId() {
+            // 首先尝试从sessionStorage获取（从错题本页面跳转过来）
+            const sessionMistakeId = sessionStorage.getItem('currentMistakeId');
+            if (sessionMistakeId) {
+                sessionStorage.removeItem('currentMistakeId'); // 使用后清除
+                return sessionMistakeId;
+            }
+            
+            // 如果sessionStorage中没有，则从URL参数获取
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        // 检查登录状态
+        async function checkLoginStatus() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            const username = localStorage.getItem('username');
+            
+            if (!sessionToken) {
+                window.location.href = '登录.html';
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://localhost:5003/api/auth/validate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ session_token: sessionToken })
+                });
+                
+                const result = await response.json();
+                if (result.status === 'success') {
+                    updateUsername(result.username);
+                } else {
+                    localStorage.removeItem('sessionToken');
+                    localStorage.removeItem('username');
+                    window.location.href = '登录.html';
+                }
+            } catch (error) {
+                console.log('验证会话失败:', error);
+                localStorage.removeItem('sessionToken');
+                localStorage.removeItem('username');
+                window.location.href = '登录.html';
+            }
+        }
+
+        // 更新页面上的用户名
+        function updateUsername(username) {
+            const usernameElement = document.getElementById('username');
+            if (usernameElement) {
+                usernameElement.textContent = username;
+            }
+        }
+
+        // 退出登录
+        async function logout() {
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            if (sessionToken) {
+                try {
+                    await fetch('http://localhost:5003/api/auth/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ session_token: sessionToken })
+                    });
+                } catch (error) {
+                    console.log('登出请求失败:', error);
+                }
+            }
+            
+            localStorage.removeItem('sessionToken');
+            localStorage.removeItem('username');
+            window.location.href = '登录.html';
+        }
+
+        // 加载错题详情
+        async function loadMistakeDetail() {
+            const mistakeId = getMistakeId();
+            if (!mistakeId) {
+                showMessage('未指定错题ID', 'error');
+                return;
+            }
+
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const response = await fetch(`http://localhost:5010/api/mistake-notes/${mistakeId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    displayMistakeDetail(result.data);
+                    loadRelatedMistakes(result.data.subject, result.data.id);
+                } else {
+                    showMessage(result.message || '加载错题详情失败', 'error');
+                }
+            } catch (error) {
+                console.error('加载错题详情失败:', error);
+                showMessage('网络错误，请检查服务是否正常运行', 'error');
+            }
+        }
+
+        // 显示错题详情
+        function displayMistakeDetail(mistake) {
+            // 基本信息
+            document.getElementById('mistakeTitle').textContent = mistake.title;
+            document.getElementById('mistakeSubject').innerHTML = `<i class="fa fa-book mr-1"></i>${mistake.subject}`;
+            document.getElementById('mistakeDate').innerHTML = `<i class="fa fa-calendar mr-1"></i>${new Date(mistake.created_at).toLocaleDateString()}`;
+            document.getElementById('mistakeDifficulty').innerHTML = `<i class="fa fa-signal mr-1"></i>${mistake.difficulty}`;
+            
+            // 标签
+            const tagsContainer = document.getElementById('mistakeTags');
+            tagsContainer.innerHTML = '';
+            if (mistake.tags && mistake.tags.length > 0) {
+                mistake.tags.forEach(tag => {
+                    const tagElement = document.createElement('span');
+                    tagElement.className = 'px-3 py-1 bg-blue-50 text-blue-600 text-xs font-medium rounded-full';
+                    tagElement.textContent = tag;
+                    tagsContainer.appendChild(tagElement);
+                });
+            }
+            
+            // 题目内容
+            document.getElementById('questionText').textContent = mistake.question_content;
+            
+            // 题目图片
+            if (mistake.question_image_path) {
+                const imageContainer = document.getElementById('questionImageContainer');
+                const imageElement = document.getElementById('questionImage');
+                imageElement.src = `http://localhost:5010/api/mistake-notes/image/${mistake.question_image_path.split('/').pop()}`;
+                imageContainer.classList.remove('hidden');
+            }
+            
+            // 错误原因
+            if (mistake.mistake_reason) {
+                document.getElementById('mistakeReasonText').textContent = mistake.mistake_reason;
+            } else {
+                document.getElementById('mistakeReason').style.display = 'none';
+            }
+            
+            // 正确解答
+            if (mistake.correct_solution) {
+                document.getElementById('solutionText').textContent = mistake.correct_solution;
+            } else {
+                document.getElementById('correctSolution').style.display = 'none';
+            }
+            
+            // 保存错题数据到全局变量
+            window.currentMistake = mistake;
+        }
+
+        // 加载相关错题
+        async function loadRelatedMistakes(subject, currentId) {
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const response = await fetch(`http://localhost:5010/api/mistake-notes?subject=${subject}&per_page=3`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success' && result.data.length > 0) {
+                    displayRelatedMistakes(result.data.filter(m => m.id !== currentId));
+                }
+            } catch (error) {
+                console.error('加载相关错题失败:', error);
+            }
+        }
+
+        // 显示相关错题
+        function displayRelatedMistakes(mistakes) {
+            const container = document.getElementById('relatedMistakes');
+            container.innerHTML = '';
+            
+            mistakes.forEach(mistake => {
+                const mistakeElement = document.createElement('div');
+                mistakeElement.className = 'p-4 border border-gray-100 rounded-lg hover:border-primary/30 hover:bg-gray-50 transition-colors cursor-pointer';
+                mistakeElement.onclick = () => {
+                    window.location.href = `错题详情.html?id=${mistake.id}`;
+                };
+                
+                mistakeElement.innerHTML = `
+                    <div class="flex items-start">
+                        <div class="flex-1">
+                            <h4 class="font-medium text-neutral-800 text-sm">${mistake.title}</h4>
+                            <div class="flex items-center mt-2 text-xs text-neutral-500">
+                                <span>${mistake.subject}</span>
+                                <span class="mx-2">|</span>
+                                <span>${new Date(mistake.created_at).toLocaleDateString()}</span>
+                            </div>
+                        </div>
+                        <button class="text-neutral-400 hover:text-primary transition-colors mt-1">
+                            <i class="fa fa-chevron-right"></i>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(mistakeElement);
+            });
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            const userMenuBtn = document.getElementById('userMenuBtn');
+            const userMenu = document.getElementById('userMenu');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const editMistakeBtn = document.getElementById('editMistakeBtn');
+            const deleteMistakeBtn = document.getElementById('deleteMistakeBtn');
+            const printBtn = document.getElementById('printBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const editMistakeModal = document.getElementById('editMistakeModal');
+            const cancelEditBtn = document.getElementById('cancelEditBtn');
+            const editMistakeForm = document.getElementById('editMistakeForm');
+
+            // 用户菜单
+            if (userMenuBtn && userMenu) {
+                userMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userMenu.classList.toggle('hidden');
+                });
+
+                document.addEventListener('click', () => {
+                    userMenu.classList.add('hidden');
+                });
+
+                const logoutLink = userMenu.querySelector('a:last-child');
+                if (logoutLink) {
+                    logoutLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        logout();
+                    });
+                }
+            }
+
+            // 移动端菜单
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // 编辑错题
+            if (editMistakeBtn) {
+                editMistakeBtn.addEventListener('click', () => {
+                    showEditModal();
+                });
+            }
+
+            // 删除错题
+            if (deleteMistakeBtn) {
+                deleteMistakeBtn.addEventListener('click', () => {
+                    if (confirm('确定要删除这个错题吗？此操作不可撤销。')) {
+                        deleteMistake();
+                    }
+                });
+            }
+
+            // 打印
+            if (printBtn) {
+                printBtn.addEventListener('click', () => {
+                    window.print();
+                });
+            }
+
+            // 导出PDF
+            if (exportBtn) {
+                exportBtn.addEventListener('click', () => {
+                    showMessage('PDF导出功能开发中...', 'info');
+                });
+            }
+
+            // 分享
+            if (shareBtn) {
+                shareBtn.addEventListener('click', () => {
+                    shareMistake();
+                });
+            }
+
+            // 生成同类题
+            const generateSimilarBtn = document.getElementById('generateSimilarBtn');
+            if (generateSimilarBtn) {
+                generateSimilarBtn.addEventListener('click', () => {
+                    handleGenerateSimilar();
+                });
+            }
+
+            // 关闭同类题结果
+            const closeSimilarBtn = document.getElementById('closeSimilarBtn');
+            if (closeSimilarBtn) {
+                closeSimilarBtn.addEventListener('click', () => {
+                    document.getElementById('similarQuestionsSection').classList.add('hidden');
+                });
+            }
+
+            // 编辑模态框
+            if (cancelEditBtn) {
+                cancelEditBtn.addEventListener('click', () => {
+                    editMistakeModal.classList.add('hidden');
+                });
+            }
+
+            if (editMistakeForm) {
+                editMistakeForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    saveMistakeEdit();
+                });
+            }
+        }
+
+        // 显示编辑模态框
+        function showEditModal() {
+            const mistake = window.currentMistake;
+            if (!mistake) return;
+
+            document.getElementById('editTitle').value = mistake.title;
+            document.getElementById('editSubject').value = mistake.subject;
+            document.getElementById('editDifficulty').value = mistake.difficulty;
+            document.getElementById('editMistakeReason').value = mistake.mistake_reason || '';
+            document.getElementById('editSolution').value = mistake.correct_solution || '';
+            document.getElementById('editTags').value = mistake.tags ? mistake.tags.join(', ') : '';
+
+            document.getElementById('editMistakeModal').classList.remove('hidden');
+        }
+
+        // 保存错题编辑
+        async function saveMistakeEdit() {
+            const mistake = window.currentMistake;
+            if (!mistake) return;
+
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            const editData = {
+                title: document.getElementById('editTitle').value,
+                subject: document.getElementById('editSubject').value,
+                difficulty: document.getElementById('editDifficulty').value,
+                mistake_reason: document.getElementById('editMistakeReason').value,
+                correct_solution: document.getElementById('editSolution').value,
+                tags: document.getElementById('editTags').value.split(',').map(tag => tag.trim()).filter(tag => tag)
+            };
+
+            try {
+                const response = await fetch(`http://localhost:5010/api/mistake-notes/${mistake.id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(editData)
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showMessage('错题修改成功', 'success');
+                    document.getElementById('editMistakeModal').classList.add('hidden');
+                    loadMistakeDetail(); // 重新加载详情
+                } else {
+                    showMessage(result.message || '修改失败', 'error');
+                }
+            } catch (error) {
+                console.error('修改错题失败:', error);
+                showMessage('网络错误，请检查服务是否正常运行', 'error');
+            }
+        }
+
+        // 删除错题
+        async function deleteMistake() {
+            const mistake = window.currentMistake;
+            if (!mistake) return;
+
+            const sessionToken = localStorage.getItem('sessionToken');
+            
+            try {
+                const response = await fetch(`http://localhost:5010/api/mistake-notes/${mistake.id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${sessionToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showMessage('错题删除成功', 'success');
+                    setTimeout(() => {
+                        window.location.href = '错题本.html';
+                    }, 1500);
+                } else {
+                    showMessage(result.message || '删除失败', 'error');
+                }
+            } catch (error) {
+                console.error('删除错题失败:', error);
+                showMessage('网络错误，请检查服务是否正常运行', 'error');
+            }
+        }
+
+        // 分享错题
+        function shareMistake() {
+            const mistake = window.currentMistake;
+            if (!mistake) return;
+
+            const shareUrl = `${window.location.origin}${window.location.pathname}?id=${mistake.id}`;
+            const shareText = `${mistake.title} - ${mistake.subject}错题`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: shareText,
+                    text: mistake.question_content,
+                    url: shareUrl
+                }).catch(err => console.log('分享失败:', err));
+            } else {
+                // 复制到剪贴板
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showMessage('链接已复制到剪贴板', 'success');
+                }).catch(() => {
+                    showMessage('复制失败，请手动复制链接', 'error');
+                });
+            }
+        }
+
+        // 处理生成同类题
+        async function handleGenerateSimilar() {
+            const mistake = window.currentMistake;
+            if (!mistake) {
+                showMessage('无法获取错题信息', 'error');
+                return;
+            }
+
+            const similarSection = document.getElementById('similarQuestionsSection');
+            const loadingDiv = document.getElementById('similarLoading');
+            const resultDiv = document.getElementById('similarQuestionsResult');
+            const errorDiv = document.getElementById('similarError');
+            const contentDiv = document.getElementById('similarQuestionsContent');
+
+            // 显示同类题区域和加载状态
+            similarSection.classList.remove('hidden');
+            loadingDiv.classList.remove('hidden');
+            resultDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+
+            try {
+                // 构建题目文本，包含题目内容和正确答案
+                const questionText = `题目：${mistake.question_content}\n正确答案：${mistake.correct_solution || '暂无'}`;
+                
+                // 调用生成同类题接口
+                const similarQuestions = await generateSimilarQuestions(questionText);
+                
+                // 隐藏加载状态，显示结果
+                loadingDiv.classList.add('hidden');
+                resultDiv.classList.remove('hidden');
+                
+                // 使用marked解析Markdown内容并显示
+                if (typeof marked !== 'undefined') {
+                    contentDiv.innerHTML = marked.parse(similarQuestions);
+                } else {
+                    // 如果marked不可用，直接显示文本
+                    contentDiv.innerHTML = `<pre class="whitespace-pre-wrap">${similarQuestions}</pre>`;
+                }
+
+                // 应用表格美化样式
+                beautifySimilarTables();
+                
+                // 添加统计卡片
+                addSimilarQuestionsStats(similarQuestions);
+                
+                // 处理难度等级样式
+                processDifficultyLevels();
+                
+                showMessage('同类练习题生成成功', 'success');
+                
+            } catch (error) {
+                console.error('生成同类题失败:', error);
+                loadingDiv.classList.add('hidden');
+                errorDiv.classList.remove('hidden');
+                showMessage('生成同类练习题失败，请稍后重试', 'error');
+            }
+        }
+        
+        // 美化同类题表格
+        function beautifySimilarTables() {
+            const contentDiv = document.getElementById('similarQuestionsContent');
+            const tables = contentDiv.querySelectorAll('table');
+            
+            tables.forEach(table => {
+                // 为表格添加响应式容器
+                if (!table.parentElement.classList.contains('table-responsive')) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'table-responsive';
+                    table.parentNode.insertBefore(wrapper, table);
+                    wrapper.appendChild(table);
+                }
+                
+                // 添加表格样式类
+                table.classList.add('similar-questions-table');
+                
+                // 美化表头
+                const headers = table.querySelectorAll('th');
+                headers.forEach(header => {
+                    header.style.cssText = `
+                        background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+                        color: white;
+                        padding: 16px 20px;
+                        text-align: left;
+                        font-weight: 600;
+                        font-size: 15px;
+                        letter-spacing: 0.5px;
+                    `;
+                });
+                
+                // 美化单元格
+                const cells = table.querySelectorAll('td');
+                cells.forEach(cell => {
+                    cell.style.cssText = `
+                        padding: 16px 20px;
+                        border-bottom: 1px solid #E5E7EB;
+                        font-size: 14px;
+                        line-height: 1.6;
+                        vertical-align: top;
+                    `;
+                });
+                
+                // 添加行悬停效果
+                const rows = table.querySelectorAll('tr');
+                rows.forEach((row, index) => {
+                    if (index > 0) { // 跳过表头
+                        row.addEventListener('mouseenter', () => {
+                            row.style.cssText = `
+                                background-color: #F3E8FF;
+                                transition: background-color 0.3s ease;
+                                transform: translateY(-1px);
+                                box-shadow: 0 4px 8px rgba(139, 92, 246, 0.15);
+                            `;
+                        });
+                        
+                        row.addEventListener('mouseleave', () => {
+                            row.style.cssText = '';
+                        });
+                    }
+                });
+                
+                // 添加斑马纹
+                const bodyRows = table.querySelectorAll('tbody tr');
+                bodyRows.forEach((row, index) => {
+                    if (index % 2 === 1) {
+                        row.style.backgroundColor = '#F9FAFB';
+                    }
+                });
+            });
+        }
+        
+        // 添加同类题统计卡片
+        function addSimilarQuestionsStats(content) {
+            const contentDiv = document.getElementById('similarQuestionsContent');
+            
+            // 解析表格数据
+            const table = contentDiv.querySelector('table');
+            if (!table) return;
+            
+            const rows = table.querySelectorAll('tbody tr');
+            let easyCount = 0, mediumCount = 0, hardCount = 0;
+            
+            rows.forEach(row => {
+                const difficultyCell = row.querySelector('td:first-child');
+                if (difficultyCell) {
+                    const difficulty = difficultyCell.textContent.toLowerCase().trim();
+                    if (difficulty.includes('简单') || difficulty.includes('easy')) {
+                        easyCount++;
+                    } else if (difficulty.includes('中等') || difficulty.includes('medium')) {
+                        mediumCount++;
+                    } else if (difficulty.includes('困难') || difficulty.includes('hard')) {
+                        hardCount++;
+                    }
+                }
+            });
+            
+            // 创建统计卡片
+            const statsCard = document.createElement('div');
+            statsCard.className = 'similar-stats-card';
+            statsCard.innerHTML = `
+                <div class="similar-stat-item">
+                    <div class="similar-stat-value">${rows.length}</div>
+                    <div class="similar-stat-label">总题数</div>
+                </div>
+                <div class="similar-stat-item">
+                    <div class="similar-stat-value">${easyCount}</div>
+                    <div class="similar-stat-label">简单题</div>
+                </div>
+                <div class="similar-stat-item">
+                    <div class="similar-stat-value">${mediumCount}</div>
+                    <div class="similar-stat-label">中等题</div>
+                </div>
+                <div class="similar-stat-item">
+                    <div class="similar-stat-value">${hardCount}</div>
+                    <div class="similar-stat-label">困难题</div>
+                </div>
+            `;
+            
+            // 将统计卡片插入到表格之前
+            const firstTable = contentDiv.querySelector('table');
+            if (firstTable && firstTable.parentNode) {
+                firstTable.parentNode.insertBefore(statsCard, firstTable);
+            }
+        }
+        
+        // 处理难度等级样式
+        function processDifficultyLevels() {
+            const contentDiv = document.getElementById('similarQuestionsContent');
+            const difficultyCells = contentDiv.querySelectorAll('table td:first-child');
+            
+            difficultyCells.forEach(cell => {
+                const difficulty = cell.textContent.toLowerCase().trim();
+                let difficultyClass = '';
+                
+                if (difficulty.includes('简单') || difficulty.includes('easy')) {
+                    difficultyClass = 'difficulty-easy';
+                } else if (difficulty.includes('中等') || difficulty.includes('medium')) {
+                    difficultyClass = 'difficulty-medium';
+                } else if (difficulty.includes('困难') || difficulty.includes('hard')) {
+                    difficultyClass = 'difficulty-hard';
+                }
+                
+                if (difficultyClass) {
+                    cell.innerHTML = `<span class="${difficultyClass}">${cell.textContent}</span>`;
+                }
+            });
+        }
+
+        // 美化表格样式
+        function beautifyTables() {
+            const tables = document.querySelectorAll('#similarQuestionsContent table');
+            tables.forEach(table => {
+                if (!table.classList.contains('styled-table')) {
+                    table.classList.add('styled-table');
+                }
+            });
+        }
+
+        // 生成同类练习题
+        async function generateSimilarQuestions(text) {
+            try {
+                const response = await fetch('http://localhost:5002/api/generate-similar-questions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        text: text
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (result.generated_questions) {
+                    return result.generated_questions;
+                } else {
+                    throw new Error('生成同类题失败');
+                }
+            } catch (error) {
+                console.error('生成同类题错误:', error);
+                throw error;
+            }
+        }
+
+        // 显示消息
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 12px 24px;
+                border-radius: 6px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                transition: opacity 0.3s;
+                background-color: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+            `;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(messageDiv);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
