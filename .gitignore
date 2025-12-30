@@ -1,0 +1,34 @@
+# 日志文件
+logs/
+*.log
+
+# 缓存文件
+.pytest_cache/
+__pycache__/
+
+# 敏感配置文件
+.env
+
+# 数据库文件
+*.db
+
+# IDE配置文件
+.idea/
+
+# 用户上传文件
+backend/uploads/
+
+# 临时文件
+*.tmp
+*.temp
+
+# Python虚拟环境
+venv/
+env/
+
+# Windows系统文件
+Thumbs.db
+.DS_Store
+
+# 编译后的文件
+*.pyc

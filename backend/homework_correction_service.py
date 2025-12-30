@@ -83,4 +83,4 @@ def health_check():
 
 if __name__ == '__main__':
     # 运行在不同的端口，避免与文字提取服务冲突
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    app.run(host='localhost', port=5001, debug=True)

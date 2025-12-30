@@ -202,4 +202,4 @@ if __name__ == '__main__':
     print("启动拍照搜题服务...")
     print("服务地址: http://localhost:5009")
     print("API端点: http://localhost:5009/api/photo-search")
-    app.run(host='0.0.0.0', port=5009, debug=True)
+    app.run(host='localhost', port=5009, debug=True)

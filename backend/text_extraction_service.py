@@ -122,4 +122,4 @@ def health_check():
 if __name__ == '__main__':
     # 在生产环境中应该使用Gunicorn或uWSGI等WSGI服务器
     # 这里为了测试方便，直接使用Flask的开发服务器
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='localhost', port=5000, debug=True)

@@ -175,4 +175,4 @@ if __name__ == '__main__':
     print("启动用户认证服务...")
     print(f"当前工作目录: {os.getcwd()}")
     print(f"脚本目录: {os.path.dirname(os.path.abspath(__file__))}")
-    app.run(host='0.0.0.0', port=5003, debug=False)  # 关闭debug模式避免自动重启
+    app.run(host='localhost', port=5003, debug=False)  # 关闭debug模式避免自动重启

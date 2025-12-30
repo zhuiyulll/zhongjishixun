@@ -16,7 +16,7 @@ class ServiceManager:
     def __init__(self):
         self.project_root = Path(__file__).parent
         self.backend_dir = self.project_root / "backend"
-        self.frontend_dir = self.project_root / "frontend" / "前端"
+        self.frontend_dir = self.project_root / "frontend"
         self.processes = {}
         self.log_files = {}
         
@@ -38,6 +38,8 @@ class ServiceManager:
     def start_service(self, name, command, working_dir):
         """启动单个服务"""
         print(f"启动 {name}...")
+        print(f"  命令: {command}")
+        print(f"  工作目录: {working_dir}")
         
         # 打开日志文件
         log_file = open(self.log_files[name], 'w', encoding='utf-8')
@@ -69,6 +71,12 @@ class ServiceManager:
         self.setup_logging()
         
         services = [
+            {
+                'name': 'frontend_service',
+                'command': 'python -m http.server 8080 --bind localhost',
+                'dir': self.frontend_dir,
+                'description': '前端静态服务器 (端口8080)'
+            },
             {
                 'name': 'auth_service',
                 'command': 'python user_auth_service.py',
@@ -104,17 +112,12 @@ class ServiceManager:
                 'command': 'python mistake_notes_manager.py', 
                 'dir': self.backend_dir,
                 'description': '错题本服务 (端口5010)'
-            },
-            {
-                'name': 'frontend_service',
-                'command': 'python -c "import http.server, socketserver; PORT=8080; Handler=http.server.SimpleHTTPRequestHandler; with socketserver.TCPServer((\"0.0.0.0\", PORT), Handler) as httpd: print(\"前端静态服务器启动于 http://0.0.0.0:\", PORT); httpd.serve_forever()"',
-                'dir': self.frontend_dir,
-                'description': '前端静态服务器 (端口8080)'
             }
         ]
         
         # 启动所有服务
-        for service in services:
+        for i, service in enumerate(services):
+            print(f"\n启动第 {i+1}/{len(services)} 个服务：{service['name']}")
             self.start_service(
                 service['name'], 
                 service['command'], 
@@ -127,13 +130,13 @@ class ServiceManager:
         print("🎉 所有服务已启动！")
         print("========================================")
         print("服务访问地址:")
-        print("- 前端页面: http://[本机IP地址]:8080")
-        print("- 用户认证服务: http://[本机IP地址]:5003")
-        print("- 文字提取服务: http://[本机IP地址]:5000")
-        print("- 作业批改服务: http://[本机IP地址]:5001") 
-        print("- 同类题生成服务: http://[本机IP地址]:5002")
-        print("- 拍照搜题服务: http://[本机IP地址]:5009")
-        print("- 错题本服务: http://[本机IP地址]:5010")
+        print("- 前端页面: http://localhost:8080")
+        print("- 用户认证服务: http://localhost:5003")
+        print("- 文字提取服务: http://localhost:5000")
+        print("- 作业批改服务: http://localhost:5001") 
+        print("- 同类题生成服务: http://localhost:5002")
+        print("- 拍照搜题服务: http://localhost:5009")
+        print("- 错题本服务: http://localhost:5010")
         print()
         print("日志文件位置:")
         for name, log_file in self.log_files.items():
@@ -143,6 +146,14 @@ class ServiceManager:
         print("========================================")
         
         try:
+            # 检查所有服务是否都已启动
+            print("\n正在检查所有服务状态...")
+            for name, service_info in self.processes.items():
+                if service_info['process'].poll() is not None:
+                    print(f"⚠️  {name} 已意外停止")
+                else:
+                    print(f"✅ {name} 正在运行")
+            
             # 监控服务状态
             while True:
                 time.sleep(10)

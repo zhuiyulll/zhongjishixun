@@ -367,4 +367,4 @@ if __name__ == '__main__':
     print("- POST /api/mistake-notes/from-photo-search - 从搜题添加错题")
     print("========================================")
     
-    app.run(host='0.0.0.0', port=5010, debug=True)
+    app.run(host='localhost', port=5010, debug=True)
